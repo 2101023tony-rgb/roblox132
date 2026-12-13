@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08110d">
+<title>MONEY DREAM | 신청 안내</title>
+<style>
+:root{--bg:#08110d;--panel:#101d16;--panel2:#14251b;--line:#294332;--green:#57e58a;--mint:#b8ffd0;--text:#f4fff7;--muted:#a8b9ad;--red:#ffb4a9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1d5130 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Noto Sans KR",sans-serif}
+.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#08110deF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:950;letter-spacing:.4px;font-size:19px}.logo em{font-style:normal;color:var(--green)}
+button,input,select{font:inherit}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}.btn.primary{background:var(--green);color:#06120a;border-color:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:66px 0 40px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:800}.hero h1{font-size:clamp(38px,7vw,66px);line-height:1.02;letter-spacing:-2px;margin:14px 0}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);line-height:1.8;max-width:650px}
+.notice{border:1px solid #426b4d;background:#102219;border-radius:15px;padding:16px 18px;color:#d6f5df;line-height:1.7;font-size:13px;margin:10px 0 30px}.notice strong{color:var(--green)}
+.section{padding:24px 0 38px}.section h2{font-size:23px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#14251a,#0e1812);padding:20px}.card .emoji{font-size:28px}.card h3{margin:12px 0 6px}.card p{color:var(--muted);font-size:13px;line-height:1.6;min-height:42px}.card button{width:100%;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}.panel h3{margin:0 0 13px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;background:#09120d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
+.result{background:#0a160f;border:1px dashed #477a55;border-radius:13px;padding:16px;margin-top:15px}.result small{color:var(--muted)}.amount{font-size:28px;color:var(--green);font-weight:900;margin:5px 0}.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.price-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}.price-table th,.price-table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}.price-table th{color:var(--muted);font-weight:700}.price-table td:last-child{text-align:right;font-weight:800;color:var(--mint)}
+.order-list{display:grid;gap:10px}.order{border:1px solid var(--line);background:#0b160f;border-radius:12px;padding:13px}.order b{display:block;margin-bottom:5px}.order small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:12px;line-height:1.8}
+.overlay{display:none;position:fixed;inset:0;z-index:10;background:#000b;align-items:center;justify-content:center;padding:16px}.modal{width:min(480px,100%);background:#101d16;border:1px solid var(--line);border-radius:18px;padding:22px}.modal h2{margin-top:0}.ordercode{font-size:22px;color:var(--green);font-weight:900;overflow-wrap:anywhere}.actions{display:flex;gap:9px;margin-top:18px}.actions>*{flex:1}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero{padding-top:48px}.nav{height:62px}.nav .btn{padding:9px 11px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">✳ MONEY <em>DREAM</em></div><div><button class="btn" id="myOrdersBtn">내 신청 내역</button></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">MONEY DREAM · PRICE GUIDE</div><h1>간편하게 확인하는<br><span>주문 금액 안내.</span></h1><p>카테고리를 선택하고 기준 금액을 입력하면 안내 금액을 확인할 수 있어요. 카테고리를 선택하고 원하는 상품 수량 또는 금액을 고른 뒤 신청 내용을 작성하세요.</p><a class="btn primary" href="#calculator" style="display:inline-block;text-decoration:none">금액 확인하기 ↓</a></section>
+<div class="notice"><strong>안내:</strong> 신청 내용은 현재 브라우저에만 저장됩니다. 실제 결제, 운영자에게 신청 전송, 자동 지급 기능은 아직 연결되어 있지 않습니다. 상품권 PIN·계정 비밀번호·인증번호 등 민감정보는 입력하지 마세요.</div>
+<section class="section"><h2>카테고리</h2><p class="sub">아래 항목을 선택해 기준표와 계산기를 확인하세요.</p>
+<div class="cards">
+<article class="card"><div class="emoji">🛒</div><h3>쿠팡 제품</h3><p>제품 금액 구간에 따른 안내 금액을 확인합니다.</p><button class="btn" onclick="choose('coupang')">쿠팡 기준 보기</button></article>
+<article class="card"><div class="emoji">⚡</div><h3>번개장터 제품</h3><p>제품 금액 구간에 따른 안내 금액을 확인합니다.</p><button class="btn" onclick="choose('bunjang')">번개장터 기준 보기</button></article>
+<article class="card"><div class="emoji">🎮</div><h3>로벅스</h3><p>로벅스 수량을 선택하고 해당 기준 금액을 확인합니다.</p><button class="btn" onclick="choose('robux')">로벅스 선택하기</button></article>
+</div></section>
+<section class="section" id="calculator"><h2>금액 계산기</h2><p class="sub">카테고리와 상품 금액 또는 로벅스 수량을 선택하면 신청 금액을 확인합니다.</p>
+<div class="grid">
+<div class="panel"><h3>기준 선택</h3>
+<div class="field"><label for="category">카테고리</label><select id="category"><option value="coupang">쿠팡 제품</option><option value="bunjang">번개장터 제품</option><option value="robux">로벅스</option></select></div>
+<div class="field" id="priceField"><label for="price">제품 금액 (원)</label><input id="price" type="number" min="1" step="1000" placeholder="예: 150000"></div>
+<div class="field" id="robuxField" hidden><label for="robux">로벅스 수량</label><select id="robux"><option value="25000">25,000 로벅스</option></select></div>
+<div class="result" aria-live="polite"><small>기준표 안내 금액</small><div class="amount" id="resultAmount">12만원</div><div class="hint" id="resultHint">쿠팡 제품 20만원 이하 구간</div></div>
+<button class="btn primary" style="width:100%;margin-top:14px" id="applyBtn">이 기준으로 신청서 작성</button>
+</div>
+<div class="panel"><h3>적용 기준표</h3><div id="tableWrap"></div><p class="hint" style="margin-top:13px">구간은 입력한 제품 금액 이하인 가장 높은 기준에 적용됩니다. 기준표에 없는 금액은 신청할 수 없습니다.</p></div>
+</div></section>
+<section class="section" id="request"><h2>신청서 예시</h2><p class="sub">연락 가능한 별도 문의 경로를 안내할 수 있도록 구성한 신청 내용을 작성하세요. 비밀번호나 결제정보는 입력하지 마세요.</p>
+<div class="panel">
+<div class="field"><label for="itemName">상품명 또는 간단한 설명</label><input id="itemName" maxlength="80" placeholder="예: 무선 이어폰 / 제품명"></div>
+<div class="field"><label for="contact">문의용 닉네임 (선택)</label><input id="contact" maxlength="30" placeholder="실명·전화번호 대신 닉네임 사용"></div>
+<div class="field"><label for="memo">추가 메모 (선택)</label><textarea id="memo" rows="3" maxlength="300" placeholder="필요한 내용만 적어주세요. 민감정보는 입력하지 마세요."></textarea></div>
+<div class="result"><small>신청 예정 안내 금액</small><div class="amount" id="formAmount">12만원</div><div class="hint" id="formSummary">쿠팡 제품 · 20만원 이하 구간</div></div>
+<button class="btn primary" id="submitBtn" style="width:100%;margin-top:14px">신청하기</button>
+<p class="hint">신청 내용은 이 브라우저에 저장됩니다. 운영자에게 자동 전송되거나 결제가 진행되지는 않습니다.</p>
+</div></section>
+<section class="section"><h2>내 신청 내역</h2><p class="sub">이 기기·브라우저에 저장된 신청 내역이 표시됩니다.</p><div class="panel"><div class="order-list" id="orders"><div class="hint">아직 신청 내역이 없습니다.</div></div><button class="btn" id="clearBtn" style="margin-top:14px">신청 내역 삭제</button></div></section>
+</main>
+<footer><div class="wrap">© MONEY DREAM<br>실제 거래 전에는 판매 권한, 각 플랫폼의 이용약관, 미성년자 거래 관련 법률 및 보호자 동의 필요 여부를 확인해야 합니다. 본 페이지는 결제·상품 전달·수익을 보장하지 않습니다.</div></footer>
+<div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true"><h2 id="modalTitle">신청 접수</h2><p id="modalText" class="hint"></p><div class="ordercode" id="modalCode"></div><div class="actions"><button class="btn" id="copyBtn">번호 복사</button><button class="btn primary" id="closeBtn">닫기</button></div></div></div>
+<script>
+const rules={
+ coupang:{label:'쿠팡 제품',rows:[[200000,120000,'20만원 이하'],[400000,180000,'40만원 이하'],[800000,250000,'80만원 이하'],[1500000,330000,'150만원 이하'],[3000000,500000,'300만원 이하']]},
+ bunjang:{label:'번개장터 제품',rows:[[200000,100000,'20만원 이하'],[400000,150000,'40만원 이하'],[800000,200000,'80만원 이하'],[1500000,300000,'150만원 이하']]},
+ robux:{label:'로벅스',rows:[]}
+};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const money=n=>n.toLocaleString('ko-KR')+'원';
+const $=id=>document.getElementById(id);
+let current={category:'coupang',price:100000,amount:120000,tier:'20만원 이하'};
+function getOrders(){try{return JSON.parse(localStorage.getItem('md_orders')||'[]')}catch{return []}}
+function saveOrders(a){try{localStorage.setItem('md_orders',JSON.stringify(a))}catch{}}
+function table(){let c=$('category').value;if(c==='robux'){$('tableWrap').innerHTML='<table class="price-table"><thead><tr><th>선택 수량</th><th>신청 금액</th></tr></thead><tbody><tr><td>25,000 로벅스</td><td>50,000원</td></tr></tbody></table>';return}let rows=rules[c].rows;$('tableWrap').innerHTML='<table class="price-table"><thead><tr><th>제품 금액 구간</th><th>안내 금액</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[2]}</td><td>${won(r[1])}</td></tr>`).join('')+'</tbody></table>'}
+function calc(){let c=$('category').value,amount=0,tier='',hint='';if(c==='robux'){let qty=Number($('robux').value);amount=qty===25000?50000:0;tier=qty.toLocaleString('ko-KR')+' 로벅스';hint=qty.toLocaleString('ko-KR')+' 로벅스 선택 · 신청 금액 '+won(amount)}else{let p=Number($('price').value);let row=rules[c].rows.find(r=>p>0&&p<=r[0]);if(row){amount=row[1];tier=row[2];hint=`${rules[c].label} · ${tier} 구간 · 제품 금액 ${won(p)}`}else{amount=0;tier='신청 불가';hint=p>0?'기준표에 없는 금액입니다.':'제품 금액을 입력해 주세요.'}}current={category:c,price:Number($('price').value)||0,amount,tier};$('resultAmount').textContent=amount?won(amount):'신청 불가';$('resultHint').textContent=hint;$('formAmount').textContent=amount?won(amount):'신청 불가';$('formSummary').textContent=rules[c].label+' · '+tier; $('applyBtn').disabled=!amount;$('submitBtn').disabled=!amount;table()}
+function categoryChanged(){let c=$('category').value;$('priceField').hidden=c==='robux';$('robuxField').hidden=c!=='robux';calc()}
+function choose(c){$('category').value=c;categoryChanged();$('calculator').scrollIntoView({behavior:'smooth'})}
+$('category').addEventListener('change',categoryChanged);$('price').addEventListener('input',calc);$('robux').addEventListener('change',calc);
+$('applyBtn').onclick=()=>{$('request').scrollIntoView({behavior:'smooth'});$('itemName').focus()};
+$('submitBtn').onclick=()=>{calc();if(!current.amount)return;let id='MD-'+Date.now().toString(36).toUpperCase();let entry={id,category:rules[current.category].label,price:current.category==='robux'?Number($('robux').value).toLocaleString('ko-KR')+' 로벅스':won(current.price),amount:won(current.amount),tier:current.tier,item:$('itemName').value.trim()||'상품 설명 없음',nickname:$('contact').value.trim(),memo:$('memo').value.trim(),date:new Date().toLocaleString('ko-KR')};let a=getOrders();a.push(entry);saveOrders(a);renderOrders();$('modalText').textContent='신청 내용이 이 브라우저에 저장되었습니다. 운영자에게 전송되거나 결제가 진행된 것은 아닙니다.';$('modalCode').textContent=id;$('overlay').style.display='flex'};
+$('closeBtn').onclick=()=>$('overlay').style.display='none';
+$('copyBtn').onclick=()=>{let t=$('modalCode').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>{$('copyBtn').textContent='복사 완료'}).catch(()=>alert(t));else alert(t)};
+$('myOrdersBtn').onclick=()=>$('orders').scrollIntoView({behavior:'smooth'});
+$('clearBtn').onclick=()=>{if(confirm('이 브라우저에 저장된 데모 신청 내역을 모두 삭제할까요?')){saveOrders([]);renderOrders()}};
+function renderOrders(){let a=getOrders().slice().reverse(),el=$('orders');el.replaceChildren();if(!a.length){let d=document.createElement('div');d.className='hint';d.textContent='아직 신청 내역이 없습니다.';el.append(d);return}a.forEach(o=>{let d=document.createElement('div');d.className='order';let b=document.createElement('b');b.textContent=o.item+' · '+o.amount;let s=document.createElement('small');s.textContent=`${o.id} · ${o.category} · ${o.price} · ${o.date}`;d.append(b,s);el.append(d)})}
+categoryChanged();renderOrders();
+</script>
+</body></html>
